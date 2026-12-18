@@ -113,15 +113,15 @@ func (a PrivatBankAPI) GetTransactions() ([]store.DataTransaction, error) {
 				if responseData.Transactions[i].PR_PR == "r" && responseData.Transactions[i].FL_REAL == "r" {
 					// summa in coins!!!
 					summa, _ := strconv.ParseInt(strings.ReplaceAll(responseData.Transactions[i].SUM_E, ".", ""), 10, 64)
-					// just save raw JSON 
-					rawJSON, err := json.Marshal( responseData.Transactions[i])
-					if err !=nil {		
+					// just save raw JSON
+					rawJSON, err := json.Marshal(responseData.Transactions[i])
+					if err != nil {
 						logger.Log.WithFields(logrus.Fields{
 							"err": err,
-						}).Warnf("Error marshalling RawResponce:", err.Error())
+						}).Warn("Error marshalling RawResponce:", err.Error())
 					}
 					// create unique identifier of transaction
-					//id := responseData.Transactions[i].ID // 18.03.26 albatros 
+					//id := responseData.Transactions[i].ID // 18.03.26 albatros
 					id := responseData.Transactions[i].REF + "#" + responseData.Transactions[i].REFN
 					datatrans = append(datatrans,
 						store.DataTransaction{

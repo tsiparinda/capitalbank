@@ -35,7 +35,7 @@ func (a PrivatBankAPI) GetBalance(datefrom time.Time) ([]store.DataBalance, erro
 	} else {
 		logger.Log.WithFields(logrus.Fields{
 			"rowsinpack": value,
-		}).Infof("Error loading reqdays from config:", err.Error())
+		}).Info("Error loading reqdays from config:", err.Error())
 	}
 
 	dateTo := time.Now()
