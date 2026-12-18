@@ -41,4 +41,15 @@ utils - some additional general functions
 * csv format doesn't have a statements data - transactions only
 * any new bank format must implement all methods of BankAPI Interface 
 * some banks doesn't have an unique ID of transaction, we need find unique combination before saving to DB
+  
+### compile
+go build -o capitalbank .
+env GOOS=windows GOARCH=amd64 go build -o capitalbank.exe .
+
+### distribution 
+cp capitalbank.exe /tmp
+cd /tmp
+7zz a -t7z -mhe=on -p capitalbank.7z capitalbank.exe
+mv capitalbank.7z capitalbank.dat
+send by email
 
